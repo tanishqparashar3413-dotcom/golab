@@ -1,5 +1,10 @@
 // Tanishq Parashar 241ADB173
 // Resources used: <every AI tool, website and book you used; details in comments where you used them>
+//https://www.geeksforgeeks.org/dsa/merge-sort/, used for grade 6-7
+//https://gobyexample.com/goroutines, used for the grade 8 part
+//https://www.programiz.com/dsa/merge-sort
+//https://go.dev/blog/pipelines?utm_source=chatgpt.com
+
 
 package main
 
