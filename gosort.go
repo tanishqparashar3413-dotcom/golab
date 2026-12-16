@@ -4,7 +4,11 @@
 package main
 
 import (
+	"bufio"
+	"fmt"
 	"math"
+	"strconv"
+	"strings"
 	"sync"
 )
 
@@ -51,6 +55,7 @@ func SplitChunks(nums []int, k int) [][]int {
 
 	return chunks
 }
+
 // MergeTwo merges two sorted slices into one new sorted slice.        (grade 6)
 func MergeTwo(a, b []int) []int {
 	result := make([]int, 0, len(a)+len(b))
@@ -88,6 +93,7 @@ func MergeAll(chunks [][]int) []int {
 
 	return result
 }
+
 // SortChunks calls sortFn on every chunk, each in its own goroutine,
 // and returns only after all of them have finished.                   (grade 8)
 func SortChunks(chunks [][]int, sortFn func([]int)) {
@@ -109,13 +115,45 @@ func SortChunks(chunks [][]int, sortFn func([]int)) {
 // using ChunkCount, SplitChunks, SortChunks (with SortChunk) and MergeAll.
 // nums itself must not change.                                        (grade 9)
 func ConcurrentSort(nums []int) []int {
-	// TODO
-	return nil
+	copyNums := make([]int, len(nums))
+	copy(copyNums, nums)
+
+	k := ChunkCount(len(copyNums))
+	chunks := SplitChunks(copyNums, k)
+
+	SortChunks(chunks, SortChunk)
+
+	return MergeAll(chunks)
 }
 
 // ParseNumbers reads one integer per line from text. Blank lines are
 // skipped. An invalid line returns an error that names its line number. (grade 10)
 func ParseNumbers(text string) ([]int, error) {
-	// TODO
-	return nil, nil
+	var numbers []int
+
+	scanner := bufio.NewScanner(strings.NewReader(text))
+	lineNumber := 0
+
+	for scanner.Scan() {
+		lineNumber++
+
+		line := strings.TrimSpace(scanner.Text())
+
+		if line == "" {
+			continue
+		}
+
+		value, err := strconv.Atoi(line)
+		if err != nil {
+			return nil, fmt.Errorf("line %d", lineNumber)
+		}
+
+		numbers = append(numbers, value)
+	}
+
+	if err := scanner.Err(); err != nil {
+		return nil, err
+	}
+
+	return numbers, nil
 }
